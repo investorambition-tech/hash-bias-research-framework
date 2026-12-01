@@ -108,7 +108,11 @@ All tests run on CPU. CUDA code paths are not exercised in CI.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute.
 - [examples/quickstart.py](examples/quickstart.py) — runnable demo.
 
-## Citation
+## CI
+
+A GitHub Actions workflow is provided at `docs/github-actions-ci.yml`. To enable
+it, move that file to `.github/workflows/ci.yml` (requires a token with the
+`workflow` scope). Tests run on Python 3.10/3.11/3.12.
 
 If you use this framework, please cite the underlying study:
 

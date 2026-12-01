@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hashbias"
+version = "0.1.0"
+description = "Open-source framework for testing hash functions for exploitable bias."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "ALSHAHEEN", email = "287639435+investorambition-tech@users.noreply.github.com" }]
+keywords = ["hash", "sha256", "bitcoin", "bias", "cryptanalysis", "research"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+cuda = ["numba>=0.58"]
+data = ["pandas>=2.0", "pyarrow>=12"]
+dev = ["pytest>=7", "ruff>=0.4", "build>=1.0", "twine>=5"]
+
+[project.scripts]
+hashbias = "hashbias.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/investorambition-tech/hash-bias-research-framework"
+Repository = "https://github.com/investorambition-tech/hash-bias-research-framework"
+Issues = "https://github.com/investorambition-tech/hash-bias-research-framework/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
